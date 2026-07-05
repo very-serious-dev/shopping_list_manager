@@ -16,15 +16,7 @@ public class Main {
         while ((opcion = Util.obterOpcionUsuario(scanner)) != 4) {
             switch (opcion) {
                 case 1:
-                    System.out.println("Contido da lista:");
-                    for (Produto p : xestor.obterProdutos()) {
-                        System.out.println(p.getNome() + " * " + p.getUnidades() + ", (" + p.getPrecioUnitario() + "€/ud)");
-                    }
-                    System.out.println("Precio total: " + xestor.obterPrecioTotal() + "€");
-                    System.out.println("--");
-                    System.out.println("Preme ENTER para continuar");
-                    scanner.nextLine();
-                    System.out.println("--");
+                    xestionarContidoLista(xestor, scanner);
                     break;
                 case 2:
                     xestionarNovoProduto(xestor, scanner);
@@ -53,6 +45,18 @@ public class Main {
             Util.imprimirMenuOpcions();
         }
         System.out.println("Grazas por usar a app!");
+    }
+
+    private static void xestionarContidoLista(Xestor xestor, Scanner scanner) {
+        System.out.println("Contido da lista:");
+        for (Produto p : xestor.obterProdutos()) {
+            System.out.println(p.getNome() + " * " + p.getUnidades() + ", (" + p.getPrecioUnitario() + "€/ud)");
+        }
+        System.out.println("Precio total: " + xestor.obterPrecioTotal() + "€");
+        System.out.println("--");
+        System.out.println("Preme ENTER para continuar");
+        scanner.nextLine();
+        System.out.println("--");
     }
 
     private static void xestionarNovoProduto(Xestor xestor, Scanner scanner) {
