@@ -1,4 +1,4 @@
-public class Global {
+public class Intro {
     public static void mostrarIntroConEspera() {
         System.out.println("Benvido á XESTOR COMPRA");
         try {

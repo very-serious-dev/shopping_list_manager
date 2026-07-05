@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Global.mostrarIntroConEspera();
+        Intro.mostrarIntroConEspera();
         System.out.println("--");
         List<Produto> produtos = new ArrayList<>();
         System.out.println("=======================================");
