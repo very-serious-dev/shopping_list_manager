@@ -8,12 +8,12 @@ public class Main {
         System.out.println("--");
         List<Produto> produtos = new ArrayList<>();
         System.out.println("=======================================");
-        System.out.println("XESTOR DE LISTA DA COMPRA (versión 3.0)");
+        System.out.println("XESTOR DE LISTA DA COMPRA (versión 3.1.0)");
         System.out.println("=======================================");
-        imprimirMenuOpcions();
+        Util.imprimirMenuOpcions();
         Scanner scanner = new Scanner(System.in);
         int opcion;
-        while ((opcion = obterOpcionUsuario(scanner)) != 4) {
+        while ((opcion = Util.obterOpcionUsuario(scanner)) != 4) {
             switch (opcion) {
                 case 1:
                     System.out.println("Contido da lista:");
@@ -44,7 +44,7 @@ public class Main {
                             System.out.println(i + ". " + produto.getNome() + " x " + produto.getUnidades());
                         }
                         System.out.print("Que produto queres eliminar? ");
-                        int indice = obterOpcionUsuario(scanner);
+                        int indice = Util.obterOpcionUsuario(scanner);
                         if ((indice > 0) && (indice < produtos.size())) {
                             produtos.remove(indice);
                         } else {
@@ -58,7 +58,7 @@ public class Main {
                     System.out.println("Escolle unha opción válida!");
                     break;
             }
-            imprimirMenuOpcions();
+            Util.imprimirMenuOpcions();
         }
 
         System.out.println("Grazas por usar a app!");
