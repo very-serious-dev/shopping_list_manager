@@ -23,17 +23,7 @@ public class Main {
                     break;
                 case 3:
                     if (!xestor.obterProdutos().isEmpty()) {
-                        for (int i = 0; i < xestor.obterProdutos().size(); i++) {
-                            Produto produto = xestor.obterProdutos().get(i);
-                            System.out.println(i + ". " + produto.getNome() + " x " + produto.getUnidades());
-                        }
-                        System.out.print("Que produto queres eliminar? ");
-                        int indice = Util.obterOpcionUsuario(scanner);
-                        if ((indice > 0) && (indice < xestor.obterProdutos().size())) {
-                            xestor.eliminarProduto(indice);
-                        } else {
-                            System.out.println("Opción inválida");
-                        }
+                        xestionarEliminacionProduto(xestor, scanner);
                     } else {
                         System.out.println("Non hai produtos na lista");
                     }
@@ -71,6 +61,20 @@ public class Main {
             xestor.engadirProduto(new Produto(nome, unidades, precio));
         } catch (PrecioInvalidoException | UnidadesInvalidasException e) {
             System.out.println("Debes introducir datos válidos...");
+        }
+    }
+
+    private static void xestionarEliminacionProduto(Xestor xestor, Scanner scanner) {
+        for (int i = 0; i < xestor.obterProdutos().size(); i++) {
+            Produto produto = xestor.obterProdutos().get(i);
+            System.out.println(i + ". " + produto.getNome() + " x " + produto.getUnidades());
+        }
+        System.out.print("Que produto queres eliminar? ");
+        int indice = Util.obterOpcionUsuario(scanner);
+        if ((indice > 0) && (indice < xestor.obterProdutos().size())) {
+            xestor.eliminarProduto(indice);
+        } else {
+            System.out.println("Opción inválida");
         }
     }
 }
