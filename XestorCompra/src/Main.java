@@ -11,7 +11,12 @@ public class Main {
         imprimirMenuOpcions();
         Scanner scanner = new Scanner(System.in);
         int opcion;
-        while ((opcion = Integer.parseInt(scanner.nextLine())) != 4) {
+        try {
+            opcion = Integer.parseInt(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            opcion = -1;
+        }
+        while (opcion != 4) {
             switch (opcion) {
                 case 1:
                     System.out.println("Contido da lista:");
@@ -51,6 +56,11 @@ public class Main {
                     break;
             }
             imprimirMenuOpcions();
+            try {
+                opcion = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                opcion = -1;
+            }
         }
 
         System.out.println("Grazas por usar a app!");
