@@ -30,9 +30,9 @@ public class Main {
                     System.out.print("Nome do produto: ");
                     String nome = scanner.nextLine();
                     System.out.print("\nPrecio por unidade: ");
-                    Float precio = Float.parseFloat(scanner.nextLine());
+                    float precio = Float.parseFloat(scanner.nextLine());
                     System.out.print("\nUnidades: ");
-                    Integer unidades = Integer.parseInt(scanner.nextLine());
+                    int unidades = Integer.parseInt(scanner.nextLine());
                     System.out.println("Engadido con éxito");
                     xestor.engadirProduto(new Produto(nome, unidades, precio));
                     break;
