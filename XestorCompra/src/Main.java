@@ -7,7 +7,9 @@ public class Main {
         Global.mostrarIntroConEspera();
         System.out.println("--");
         List<Produto> produtos = new ArrayList<>();
+        System.out.println("=======================================");
         System.out.println("XESTOR DE LISTA DA COMPRA (versión 3.0)");
+        System.out.println("=======================================");
         imprimirMenuOpcions();
         Scanner scanner = new Scanner(System.in);
         int opcion;
