@@ -27,4 +27,24 @@ public class Util {
             return -1;
         }
     }
+
+    public static float obterPrecio(Scanner scanner) throws PrecioInvalidoException {
+        try {
+            return Float.parseFloat(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            throw new PrecioInvalidoException();
+        }
+    }
+
+    public static int obterUnidades(Scanner scanner) throws UnidadesInvalidasException {
+        try {
+            int result = Integer.parseInt(scanner.nextLine());
+            if (result > 0) {
+                return result;
+            }
+            throw new UnidadesInvalidasException();
+        } catch (NumberFormatException e) {
+            throw new UnidadesInvalidasException();
+        }
+    }
 }

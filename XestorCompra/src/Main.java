@@ -29,12 +29,16 @@ public class Main {
                 case 2:
                     System.out.print("Nome do produto: ");
                     String nome = scanner.nextLine();
-                    System.out.print("\nPrecio por unidade: ");
-                    float precio = Float.parseFloat(scanner.nextLine());
-                    System.out.print("\nUnidades: ");
-                    int unidades = Integer.parseInt(scanner.nextLine());
-                    System.out.println("Engadido con éxito");
-                    xestor.engadirProduto(new Produto(nome, unidades, precio));
+                    try {
+                        System.out.print("Precio por unidade: ");
+                        float precio = Util.obterPrecio(scanner);
+                        System.out.print("Unidades: ");
+                        int unidades = Util.obterUnidades(scanner);
+                        System.out.println("Engadido con éxito");
+                        xestor.engadirProduto(new Produto(nome, unidades, precio));
+                    } catch (PrecioInvalidoException | UnidadesInvalidasException e) {
+                        System.out.println("Debes introducir datos válidos...");
+                    }
                     break;
                 case 3:
                     if (!xestor.obterProdutos().isEmpty()) {
