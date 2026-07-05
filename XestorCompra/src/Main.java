@@ -4,8 +4,10 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+        Global.mostrarIntroConEspera();
+        System.out.println("--");
         List<Produto> produtos = new ArrayList<>();
-        System.out.println("XESTOR DE LISTA DA COMPRA (versión 1.1.0)");
+        System.out.println("XESTOR DE LISTA DA COMPRA (versión 3.0)");
         imprimirMenuOpcions();
         Scanner scanner = new Scanner(System.in);
         int opcion;
