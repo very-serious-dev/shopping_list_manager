@@ -21,8 +21,10 @@ public class Main {
                         System.out.println(p.getNome() + " * " + p.getUnidades() + ", (" + p.getPrecioUnitario() + "€/ud)");
                     }
                     System.out.println("Precio total: " + xestor.obterPrecioTotal() + "€");
+                    System.out.println("--");
                     System.out.println("Preme ENTER para continuar");
                     scanner.nextLine();
+                    System.out.println("--");
                     break;
                 case 2:
                     System.out.print("Nome do produto: ");
