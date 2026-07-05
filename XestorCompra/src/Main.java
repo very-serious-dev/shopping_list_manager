@@ -7,7 +7,7 @@ public class Main {
         Intro.mostrarIntroConEspera();
         System.out.println("--");
         System.out.println("=======================================");
-        System.out.println("XESTOR DE LISTA DA COMPRA (versión 3.1.0)");
+        System.out.println("XESTOR DE LISTA DA COMPRA (versión 4.0.0)");
         System.out.println("=======================================");
         Xestor xestor = new Xestor();
         Util.imprimirMenuOpcions();
