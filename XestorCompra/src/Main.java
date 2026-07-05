@@ -11,12 +11,7 @@ public class Main {
         imprimirMenuOpcions();
         Scanner scanner = new Scanner(System.in);
         int opcion;
-        try {
-            opcion = Integer.parseInt(scanner.nextLine());
-        } catch (NumberFormatException e) {
-            opcion = -1;
-        }
-        while (opcion != 4) {
+        while ((opcion = obterOpcionUsuario(scanner)) != 4) {
             switch (opcion) {
                 case 1:
                     System.out.println("Contido da lista:");
@@ -56,11 +51,6 @@ public class Main {
                     break;
             }
             imprimirMenuOpcions();
-            try {
-                opcion = Integer.parseInt(scanner.nextLine());
-            } catch (NumberFormatException e) {
-                opcion = -1;
-            }
         }
 
         System.out.println("Grazas por usar a app!");
@@ -73,5 +63,13 @@ public class Main {
         System.out.println("4. Saír e borrar datos");
         System.out.println("--");
         System.out.print("Escolle unha opción: ");
+    }
+
+    private static int obterOpcionUsuario(Scanner scanner) {
+        try {
+            return Integer.parseInt(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 }
