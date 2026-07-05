@@ -2,15 +2,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
         List<String> produtos = new ArrayList<>();
         List<Integer> cantidades = new ArrayList<>();
         List<Float> precioUnitario = new ArrayList<>();
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
         System.out.println("XESTOR DE LISTA DA COMPRA (versión 1.0)");
         System.out.println("1. Ver lista da compra actual");
         System.out.println("2. Engadir produto á lista da compra");
