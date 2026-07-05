@@ -34,13 +34,17 @@ public class Main {
                     produtos.add(new Produto(nome, unidades, precio));
                     break;
                 case 3:
-                    for (int i = 0; i < produtos.size(); i++) {
-                        Produto produto = produtos.get(i);
-                        System.out.println(i + ". " + produto.getNome() + " x " + produto.getUnidades());
+                    if (!produtos.isEmpty()) {
+                        for (int i = 0; i < produtos.size(); i++) {
+                            Produto produto = produtos.get(i);
+                            System.out.println(i + ". " + produto.getNome() + " x " + produto.getUnidades());
+                        }
+                        System.out.print("Que produto queres eliminar? ");
+                        Integer indice = Integer.parseInt(scanner.nextLine());
+                        produtos.remove((int) indice);
+                    } else {
+                        System.out.println("Non hai produtos na lista");
                     }
-                    System.out.print("Que produto queres eliminar? ");
-                    Integer indice = Integer.parseInt(scanner.nextLine());
-                    produtos.remove((int) indice);
                     break;
                 default:
                     System.out.println("Escolle unha opción válida!");
