@@ -67,7 +67,7 @@ public class Main {
 
     /**
      * Le a entrada de usuario e a transforma a int. Se non é un int válido, devolve -1
-     * 
+     *
      * @param scanner Un escaner válido inicializado con System.in
      * @return A entrada de usuario transformada con Integer.parseInt
      */
