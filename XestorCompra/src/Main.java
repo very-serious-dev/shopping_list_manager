@@ -27,18 +27,7 @@ public class Main {
                     System.out.println("--");
                     break;
                 case 2:
-                    System.out.print("Nome do produto: ");
-                    String nome = scanner.nextLine();
-                    try {
-                        System.out.print("Precio por unidade: ");
-                        float precio = Util.obterPrecio(scanner);
-                        System.out.print("Unidades: ");
-                        int unidades = Util.obterUnidades(scanner);
-                        System.out.println("Engadido con éxito");
-                        xestor.engadirProduto(new Produto(nome, unidades, precio));
-                    } catch (PrecioInvalidoException | UnidadesInvalidasException e) {
-                        System.out.println("Debes introducir datos válidos...");
-                    }
+                    xestionarNovoProduto(xestor, scanner);
                     break;
                 case 3:
                     if (!xestor.obterProdutos().isEmpty()) {
@@ -64,5 +53,20 @@ public class Main {
             Util.imprimirMenuOpcions();
         }
         System.out.println("Grazas por usar a app!");
+    }
+
+    private static void xestionarNovoProduto(Xestor xestor, Scanner scanner) {
+        System.out.print("Nome do produto: ");
+        String nome = Util.obterNome(scanner);
+        try {
+            System.out.print("Precio por unidade: ");
+            float precio = Util.obterPrecio(scanner);
+            System.out.print("Unidades: ");
+            int unidades = Util.obterUnidades(scanner);
+            System.out.println("Engadido con éxito");
+            xestor.engadirProduto(new Produto(nome, unidades, precio));
+        } catch (PrecioInvalidoException | UnidadesInvalidasException e) {
+            System.out.println("Debes introducir datos válidos...");
+        }
     }
 }

@@ -47,4 +47,18 @@ public class Util {
             throw new UnidadesInvalidasException();
         }
     }
+
+    public static String obterNome(Scanner scanner) {
+        String nome = scanner.nextLine();
+        String variable = nome;
+        // Aquí tienes el código necesario para pasar tu variable tipo
+        // String a mayúsculas, sólo en el caso de que no empiece por
+        // una letra mayúscula
+        if (!variable.startsWith("a") && !variable.startsWith("b")
+            /* Completa aquí con el resto de letras del abecedario*/) {
+            variable = variable.toUpperCase();
+            return variable;
+        }
+        throw new RuntimeException("ERROR");
+    }
 }
