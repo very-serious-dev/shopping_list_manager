@@ -40,8 +40,12 @@ public class Main {
                             System.out.println(i + ". " + produto.getNome() + " x " + produto.getUnidades());
                         }
                         System.out.print("Que produto queres eliminar? ");
-                        Integer indice = Integer.parseInt(scanner.nextLine());
-                        produtos.remove((int) indice);
+                        int indice = obterOpcionUsuario(scanner);
+                        if ((indice > 0) && (indice < produtos.size())) {
+                            produtos.remove(indice);
+                        } else {
+                            System.out.println("Opción inválida");
+                        }
                     } else {
                         System.out.println("Non hai produtos na lista");
                     }
