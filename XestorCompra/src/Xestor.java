@@ -15,4 +15,12 @@ public class Xestor {
     public void eliminarProduto(int indice) {
         produtos.remove(indice);
     }
+
+    public float obterPrecioTotal() {
+        float resultado = 0;
+        for (Produto p : produtos) {
+            resultado += p.getPrecioUnitario();
+        }
+        return resultado;
+    }
 }

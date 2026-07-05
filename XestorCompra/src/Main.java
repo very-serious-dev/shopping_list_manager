@@ -17,12 +17,11 @@ public class Main {
             switch (opcion) {
                 case 1:
                     System.out.println("Contido da lista:");
-                    float precioTotal = 0;
                     for (Produto p : xestor.obterProdutos()) {
                         System.out.println(p.getNome() + " * " + p.getUnidades() + ", (" + p.getPrecioUnitario() + "€/ud)");
-                        precioTotal += p.getUnidades() * p.getPrecioUnitario();
+
                     }
-                    System.out.println("Precio total: " + precioTotal + "€");
+                    System.out.println("Precio total: " + xestor.obterPrecioTotal() + "€");
                     System.out.println("Preme ENTER para continuar");
                     scanner.nextLine();
                     break;
