@@ -8,12 +8,7 @@ public class Main {
         List<Integer> cantidades = new ArrayList<>();
         List<Float> precioUnitario = new ArrayList<>();
         System.out.println("XESTOR DE LISTA DA COMPRA (versión 1.0)");
-        System.out.println("1. Ver lista da compra actual");
-        System.out.println("2. Engadir produto á lista da compra");
-        System.out.println("3. Eliminar produto da lista da compra");
-        System.out.println("4. Saír e borrar datos");
-        System.out.println("--");
-        System.out.print("Escolle unha opción: ");
+        imprimirMenu();
         Scanner scanner = new Scanner(System.in);
         int opcion;
         while ((opcion = Integer.parseInt(scanner.nextLine())) != 4) {
@@ -55,14 +50,18 @@ public class Main {
                     System.out.println("Escolle unha opción válida!");
                     break;
             }
-                    System.out.println("1. Ver lista da compra actual");
-                    System.out.println("2. Engadir produto á lista da compra");
-                    System.out.println("3. Eliminar produto da lista da compra");
-                    System.out.println("4. Saír e borrar datos");
-                    System.out.println("--");
-                    System.out.print("Escolle unha opción: ");
+            imprimirMenu();
         }
-        
+
         System.out.println("Grazas por usar a app!");
+    }
+
+    private static void imprimirMenu() {
+        System.out.println("1. Ver lista da compra actual");
+        System.out.println("2. Engadir produto á lista da compra");
+        System.out.println("3. Eliminar produto da lista da compra");
+        System.out.println("4. Saír e borrar datos");
+        System.out.println("--");
+        System.out.print("Escolle unha opción: ");
     }
 }
