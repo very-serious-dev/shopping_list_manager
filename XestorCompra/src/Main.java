@@ -17,7 +17,7 @@ public class Main {
                     System.out.println("Contido da lista:");
                     float precioTotal = 0;
                     for (int i = 0; i < produtos.size(); i++) {
-                        System.out.println(produtos.get(i) + " x " + cantidades.get(i) + ", (" + precioUnitario.get(i) + "€/ud)");
+                        System.out.println(produtos.get(i) + " * " + cantidades.get(i) + ", (" + precioUnitario.get(i) + "€/ud)");
                         precioTotal += cantidades.get(i) * precioUnitario.get(i);
                     }
                     System.out.println("Precio total: " + precioTotal + "€");
