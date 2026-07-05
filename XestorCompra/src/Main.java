@@ -34,7 +34,7 @@ public class Main {
             }
             Util.imprimirMenuOpcions();
         }
-        System.out.println("Grazas por usar a app!");
+        System.out.println("Grazas por usar a app! :)");
     }
 
     private static void xestionarContidoLista(Xestor xestor, Scanner scanner) {
