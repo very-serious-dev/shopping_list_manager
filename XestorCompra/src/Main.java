@@ -4,9 +4,7 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        List<String> produtos = new ArrayList<>();
-        List<Integer> cantidades = new ArrayList<>();
-        List<Float> precioUnitario = new ArrayList<>();
+        List<Produto> produtos = new ArrayList<>();
         System.out.println("XESTOR DE LISTA DA COMPRA (versión 1.1.0)");
         imprimirMenuOpcions();
         Scanner scanner = new Scanner(System.in);
@@ -17,8 +15,9 @@ public class Main {
                     System.out.println("Contido da lista:");
                     float precioTotal = 0;
                     for (int i = 0; i < produtos.size(); i++) {
-                        System.out.println(produtos.get(i) + " * " + cantidades.get(i) + ", (" + precioUnitario.get(i) + "€/ud)");
-                        precioTotal += cantidades.get(i) * precioUnitario.get(i);
+                        Produto produto = produtos.get(i);
+                        System.out.println(produto.getNome() + " * " + produto.getUnidades() + ", (" + produto.getPrecioUnitario() + "€/ud)");
+                        precioTotal += produto.getUnidades() * produto.getPrecioUnitario();
                     }
                     System.out.println("Precio total: " + precioTotal + "€");
                     System.out.println("Preme ENTER para continuar");
@@ -26,25 +25,22 @@ public class Main {
                     break;
                 case 2:
                     System.out.print("Nome do produto: ");
-                    String produto = scanner.nextLine();
+                    String nome = scanner.nextLine();
                     System.out.print("\nPrecio por unidade: ");
                     Float precio = Float.parseFloat(scanner.nextLine());
                     System.out.print("\nUnidades: ");
                     Integer unidades = Integer.parseInt(scanner.nextLine());
                     System.out.println("Engadido con éxito");
-                    produtos.add(produto);
-                    precioUnitario.add(precio);
-                    cantidades.add(unidades);
+                    produtos.add(new Produto(nome, unidades, precio));
                     break;
                 case 3:
                     for (int i = 0; i < produtos.size(); i++) {
-                        System.out.println(i + ". " + produtos.get(i) + " x " + cantidades.get(i) + ", (" + precioUnitario.get(i) + "€/ud)");
+                        Produto produto = produtos.get(i);
+                        System.out.println(i + ". " + produto.getNome() + " x " + produto.getUnidades());
                     }
                     System.out.print("Que produto queres eliminar? ");
                     Integer indice = Integer.parseInt(scanner.nextLine());
                     produtos.remove((int) indice);
-                    cantidades.remove((int) indice);
-                    precioUnitario.remove((int) indice);
                     break;
                 default:
                     System.out.println("Escolle unha opción válida!");
