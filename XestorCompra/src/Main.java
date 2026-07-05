@@ -7,7 +7,7 @@ public class Main {
         List<String> produtos = new ArrayList<>();
         List<Integer> cantidades = new ArrayList<>();
         List<Float> precioUnitario = new ArrayList<>();
-        System.out.println("XESTOR DE LISTA DA COMPRA (versión 1.1)");
+        System.out.println("XESTOR DE LISTA DA COMPRA (versión 1.1.0)");
         imprimirMenuOpcions();
         Scanner scanner = new Scanner(System.in);
         int opcion;
